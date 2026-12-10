@@ -1,0 +1,14 @@
+﻿CREATE OR REPLACE GLOBAL_SECURITY_POLICY "repo-poc-gsp"
+    ENABLED = TRUE
+    AUDIENCE (
+        ALL
+    )
+    ELEMENTS (
+        VIEW_DATABASES (repo_poc)
+        ALL VIEWS
+    )
+    RESTRICTION (
+        FILTER = ''
+        MASKING ANY (repo_poc_tag) WITH (HIDE) (numbers WITH DEFAULT, datetimes WITH DEFAULT, texts WITH DEFAULT) 
+    );
+
